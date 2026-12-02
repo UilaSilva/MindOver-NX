@@ -1,50 +1,139 @@
-# MindOver-NX — situação de instalação manual
+MINDOVER-NX v1.0.0 — COMO INSTALAR
+Crash: Mind Over Mutant — port não oficial para Nintendo Switch
+=============================================================
 
-## NRO v1.0.0 — link externo
+LEIA ANTES
+Este guia pressupõe um NRO funcional que você tenha autorização para usar.
+O código deste repositório é incompleto e não permite gerar o NRO sozinho.
+O jogo original não está incluído. Não é necessário compilar nada para executar
+um NRO já funcional. O autor testou a v1.0.0 em um Switch OLED, mas uma nova
+instalação independente e a campanha completa ainda não foram validadas.
 
-O responsável pelo projeto informou o seguinte endereço externo para o NRO:
+1. REQUISITOS
+- Nintendo Switch com ambiente homebrew funcional e Homebrew Menu.
+- Cartão SD com espaço suficiente para todos os arquivos extraídos do jogo
+  (vários GB) e para saves/cache.
+- Computador para preparar os arquivos e copiar ao SD; DBI é opcional.
+- Sua própria cópia legítima de Crash: Mind Over Mutant de Xbox 360.
+- NRO v1.0.0 válido obtido de fonte autorizada.
+Não são necessários devkitPro, Mesa/NVK separado, ReXGlue, WSL2 ou ferramentas
+de compilação para jogar com um NRO pronto. Python 3 é opcional para verificação.
 
+2. EXECUTÁVEL NRO
+Endereço externo informado pelo responsável pelo projeto:
 https://gofile.io/d/U8pEL6Py
 
-O repositório não contém o executável e atualmente não consegue produzi-lo sozinho. O conteúdo do endereço externo e os direitos de redistribuição do executável não foram verificados nesta atualização. Utilize o arquivo somente se estiver autorizado a obtê-lo e utilizá-lo. O NRO não substitui os arquivos originais do jogo, que devem vir de sua própria cópia legítima.
+O arquivo hospedado e os direitos de redistribuição não foram verificados
+nesta revisão. Utilize somente se estiver autorizado. O repositório não
+hospeda o NRO. A referência do NRO privado testado pelo autor é:
+Tamanho: 43.805.533 bytes
+SHA-256: D222D73FF07954FC8B411F9D3CC4203573B042E89A5778DD2EC39A583190D6F1
+No PowerShell, confira o arquivo local (ajuste o caminho):
+Get-FileHash -Algorithm SHA256 "C:\MindOver-NX\crash.nro"
+Se o hash for diferente, não presuma que seja a mesma versão testada.
+Renomeie o NRO autorizado para crash.nro; isso não altera seu conteúdo.
 
-## Cópia do jogo e arquivos necessários
+3. VERSÃO DO JOGO ORIGINAL
+Crash: Mind Over Mutant (Xbox 360)
+Title ID: 565507FA
+Media ID: 62E15E8E
+Versão/base do XEX: 0.0.0.1
+default.xex: 6.004.736 bytes
+SHA-256 do default.xex: 1D61E3502C945F5742A94F439E1BC4A95CCCA978EE7058D9CAC9224D3CEC8F9D
+SHA-256 da ISO usada no desenvolvimento: 11D0B15FE08057D763A0E90857DE0DEB96BA15432F5345AEA53FDE4668500FAD
+USA/Europa foi inferido pelo nome da ISO, não confirmado internamente.
+Outras regiões, revisões e atualizações não foram testadas.
+Não utilize versões PS2, Wii ou PSP. Não compartilhe ISO, XEX ou recursos.
 
-Use somente sua própria cópia legal do Xbox 360. Extraia-a localmente com o projeto oficial [XboxDev extract-xiso](https://github.com/XboxDev/extract-xiso). Não baixe, envie ou compartilhe ISO, `default.xex`, arquivos RCF, C++ gerado ou saves.
+4. EXTRAIR OS ARQUIVOS ORIGINAIS
+Se já possui a pasta completa extraída da sua própria mídia, pule a extração.
+Caso tenha uma ISO legítima compatível, use uma ferramenta de extração XISO
+que suporte seu formato Xbox 360, por exemplo extract-xiso:
+https://github.com/XboxDev/extract-xiso/releases
+Documentação: https://github.com/XboxDev/extract-xiso
 
-O verificador usado no desenvolvimento conferiu na raiz do disco extraído `default.xex` e estes 13 arquivos RCF: `default.rcf`, `movie1.rcf`, `movie2.rcf`, `danish.rcf`, `dutch.rcf`, `english.rcf`, `finnish.rcf`, `french.rcf`, `german.rcf`, `italian.rcf`, `norway.rcf`, `spanish.rcf` e `swedish.rcf`. Mantenha-os na pasta `game/` esperada pelo NRO. Outras revisões não foram verificadas.
+No Windows, extraia o ZIP da ferramenta, abra o PowerShell na pasta do
+extract-xiso.exe e execute, adaptando o caminho à sua ISO:
+.\extract-xiso.exe -x "C:\Jogos\Crash.iso"
+O modo -x extrai os arquivos. Confira a pasta criada e o resultado do comando.
+Se a ferramenta não reconhecer seu formato, use um extrator Xbox 360
+compatível; não modifique a ISO nem tente contornar o verificador.
 
-## Estrutura no cartão SD
+Crie a pasta game e coloque nela TODO o conteúdo da partição do jogo extraída,
+mantendo nomes e subpastas originais, inclusive shaders/ e script/ se presentes.
+O default.xex deve estar diretamente dentro de game, não em outra subpasta.
+O verificador confere o XEX e o tamanho destes 13 RCF:
+default.rcf, movie1.rcf, movie2.rcf, danish.rcf, dutch.rcf, english.rcf, finnish.rcf, french.rcf, german.rcf, italian.rcf, norway.rcf, spanish.rcf, swedish.rcf.
+Essa lista é uma checagem parcial, não uma lista completa de recursos.
+Não selecione apenas esses arquivos: preserve toda a estrutura extraída.
 
-Para uma instalação nova, a estrutura esperada é:
+5. VERIFICAR A CÓPIA (OPCIONAL, RECOMENDADO)
+Baixe o código/documentação do repositório pelo botão Code > Download ZIP,
+extraia o ZIP e abra o PowerShell na pasta que contém scripts/.
+Com Python 3 instalado, rode (ajuste o caminho):
+py -3 .\scripts\verify_game.py --game-dir "C:\Jogos\game"
+Se py não estiver disponível, use python no lugar de py -3.
+O script verifica o XEX e a presença/tamanho dos 13 RCFs; não verifica todos
+os recursos nem prova que o jogo inicia. Se houver incompatibilidade, confira
+a extração e a revisão original. Não altere hashes ou arquivos para forçar OK.
 
-```text
+6. ORGANIZAR O CARTÃO SD
+Em uma instalação nova, crie switch/mindover-nx e copie o NRO e a pasta game.
+Estrutura esperada (exemplo, não lista completa):
 SD:/switch/mindover-nx/
-├── crash.nro                 (deve vir de uma compilação/fonte autorizada)
-├── mindover-nx.toml          (configuração opcional)
-├── game/
-│   ├── default.xex
-│   └── arquivos RCF necessários da sua cópia
-├── user/                     (saves/dados de usuário)
-└── cache/
-```
+├── crash.nro
+├── mindover-nx.toml
+└── game/
+    ├── default.xex
+    ├── default.rcf
+    ├── movie1.rcf
+    ├── movie2.rcf
+    ├── english.rcf
+    ├── shaders/
+    ├── script/
+    └── ...
+mindover-nx.toml é opcional. Para usar o modelo do repositório, copie
+config/mindover-nx.default.toml e renomeie para mindover-nx.toml.
+Não é necessário copiar pastas de código-fonte para o Switch.
+user/ e cache/ são criadas/usadas pelo port para saves e cache.
+Se já tem uma instalação em switch/mindover-nx-boot/, mantenha game/,
+user/, cache/ e mindover-nx.toml existentes. Faça backup dos saves.
+Não duplique os dados antigos desnecessariamente.
 
-Instalações existentes em `SD:/switch/mindover-nx-boot/` são reconhecidas pelos caminhos de compatibilidade do projeto. Mantenha `game/`, `user/`, `cache/` e `mindover-nx.toml` existentes onde estão. **Não copie novamente a pasta do jogo, que ocupa vários gigabytes.** Para testar um NRO autorizado obtido separadamente, transfira apenas esse NRO para a pasta de teste e mantenha as pastas antigas de jogo/configuração/saves. Faça backup dos saves antes de trocar software.
+7. COPIAR PELO DBI (OU LEITOR DE CARTÃO)
+a) Abra DBI no Switch e selecione Run MTP responder.
+b) Conecte um cabo USB de dados ao PC.
+c) No Explorador do Windows, abra Este Computador > Switch > 1: SD Card.
+d) Crie switch/mindover-nx se não existir.
+e) Primeira instalação: copie crash.nro e a pasta game COMPLETA para lá.
+   Opcionalmente copie o TOML conforme a etapa 6.
+   Instalação antiga compatível: copie somente o novo NRO após backup.
+f) Confira a transferência e encerre o MTP no DBI.
+Não utilize SD install, NAND install nem pastas do sistema. Também é possível
+copiar os mesmos arquivos usando um leitor de cartão com o Switch desligado.
 
-## Transferência pelo DBI via USB
+8. ABRIR O JOGO
+Feche outros jogos. Segure R ao abrir um jogo instalado pelo menu HOME e
+mantenha pressionado até aparecer o Homebrew Menu em modo aplicativo.
+Abra Crash: Mind Over Mutant. O Álbum em modo applet oferece menos memória.
+Forwarder é opcional. No Switch do autor, crash.nro e desativar captura de
+tela/vídeo foram ajustes que coincidiram com a solução de falha no atalho;
+não foi isolado qual ajuste resolveu. Se falhar, use o método com R.
 
-1. No Switch, abra o DBI e escolha **Run MTP responder**.
-2. Conecte um cabo USB de dados ao computador.
-3. No Explorador de Arquivos do Windows, abra **Este Computador → Switch → 1: SD Card**.
-4. Copie somente o NRO autorizado para a pasta de teste escolhida. Não use **SD install**, **NAND install** nem pastas do sistema para esta cópia.
-5. Aguarde o fim da transferência e confira o nome e o tamanho. Encerre o MTP responder no DBI.
+9. PROBLEMAS E SUPORTE
+- Se não iniciar, confira a pasta game completa e o default.xex.
+- Se faltar memória, abra em modo aplicativo, não no Álbum.
+- Se houver travadas: o autor observou pequenas pausas em certos efeitos de
+  derrota de inimigos em clocks originais; relatou melhora com overclock.
+  Overclock não é obrigatório. Não há garantia de 30 FPS constantes ou 60 FPS.
+- Se houver crash, guarde os logs antes de abrir novamente. Procure boot.log,
+  rexglue.log e, quando gerados, logs/rex/rex_perfil.log, rex_stderr.log e
+  rex_crash.log na instalação; confira também a pasta legada.
+- Relate o problema em Issues com versão, modelo do Switch, etapa do jogo,
+  modo portátil/dock, clocks e passos para reproduzir. Remova informações
+  pessoais dos logs e não anexe arquivos do jogo ou saves.
+Problemas conhecidos: KNOWN_ISSUES.md.
+Build e licenças: BUILD.md, LICENSES.md e PUBLICATION-SCOPE.md.
 
-## Inicialização
-
-Abra o NRO pelo Homebrew Menu. Para modo aplicativo, segure **R** ao iniciar um jogo instalado e mantenha pressionado até o Homebrew Menu aparecer; o modo Álbum pode disponibilizar menos memória.
-
-O proprietário usou um forwarder opcional no menu HOME. Um nome simples para o NRO, como `crash.nro`, e desativar captura de tela/vídeo foram possíveis ajustes de solução de problemas, não exigências universais. O método padrão confirmado continua sendo o Homebrew Menu.
-
-## Evidência de compatibilidade
-
-A única identidade de XEX verificada é Title ID `565507FA`, Media ID `62E15E8E`, versão `0.0.0.1`, tamanho de 6.004.736 bytes e SHA-256 `1D61E3502C945F5742A94F439E1BC4A95CCCA978EE7058D9CAC9224D3CEC8F9D`. A região da ISO do proprietário foi inferida pelo nome, não confirmada internamente. Consulte [problemas conhecidos](KNOWN_ISSUES.md). Compilar com sucesso ou obter um contêiner NRO válido, por si só, não prova que o jogo inicia.
+Este é um port comunitário não oficial, sem afiliação com Nintendo,
+Activision ou os titulares de Crash Bandicoot.

@@ -1,6 +1,6 @@
 # Private GitHub publication scope
 
-This is a private, curated review snapshot prepared at the project owner's request. It is not a public release or a ready-to-play package.
+This is a private, curated review snapshot prepared at the project owner's request. It is not a complete source release or a ready-to-play package. The bilingual installation guides document use of an already working authorized NRO and an external reference supplied by the maintainer; the hosted file and redistribution rights have not been verified.
 
 ## Included
 
@@ -15,4 +15,4 @@ This is a private, curated review snapshot prepared at the project owner's reque
 - Two Mesa/NVK patches whose authorship and redistribution terms remain unresolved.
 - ISO, `Jogo`, XEX, RCF, game assets, generated ReXGlue C++, saves, personal logs, credentials, private NRO/ELF, build outputs, and compiled dependencies.
 
-Because 23 source/patch files are withheld and licensed Mesa/NVK/tool binaries are absent, this snapshot is not self-contained and is not independently buildable. It will remain private; no v1.0.0 release or binary asset is being created.
+Because 23 source/patch files are withheld and licensed Mesa/NVK/tool binaries are absent, this snapshot is not self-contained and is not independently buildable. No GitHub v1.0.0 release or binary asset has been created. Licensing/provenance limitations remain and are not resolved by documentation changes.

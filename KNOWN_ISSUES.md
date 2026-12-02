@@ -1,6 +1,8 @@
 # Known issues — v1.0.0 private review snapshot
 
-- There is no NRO or ready-to-play download in this repository.
+- No NRO is hosted in this repository. The installation guides describe an unverified external reference and assume an authorized working NRO.
+- A fresh independent SD installation has not been physically validated. The game verifier checks the XEX and 13 RCF file sizes, not all game resources.
+- The owner reports small stutters during some enemy defeat effects at stock clocks.
 - This curated repository is not a complete or independently buildable source release.
 - A matching Mesa/NVK Horizon SDK and host shader tools are not packaged.
 - Two Mesa patches and 21 source files with unmapped origin were withheld pending provenance/license review.

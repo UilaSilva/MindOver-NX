@@ -1,46 +1,138 @@
-# MindOver-NX — manual installation status
+MINDOVER-NX v1.0.0 — HOW TO INSTALL
+Crash: Mind Over Mutant — unofficial Nintendo Switch port
+=========================================================
 
-## Important: no NRO is provided
+READ FIRST
+This guide assumes you already have a working NRO you are authorized to use.
+The repository is incomplete and cannot generate the NRO on its own.
+Original game files are not included. No compilation is needed to run an
+already working NRO. The owner tested v1.0.0 on a Switch OLED, but an
+independent fresh installation and the full campaign have not been validated.
 
-This private review repository does not contain an executable and cannot currently produce one by itself. Do not install or replace files on the console using this repository. A valid NRO from a source you are authorized to use is required before the steps below can be performed.
+1. REQUIREMENTS
+- Nintendo Switch with a working homebrew environment and Homebrew Menu.
+- SD card with room for all extracted game data (several GB), saves and cache.
+- A computer to prepare and copy files; DBI is optional.
+- Your own lawful Xbox 360 copy of Crash: Mind Over Mutant.
+- A valid v1.0.0 NRO from an authorized source.
+devkitPro, a separate Mesa/NVK SDK, ReXGlue, WSL2 and build tools are not
+required to play with a working NRO. Python 3 is optional for verification.
 
-## Game copy and required files
+2. NRO EXECUTABLE
+External address supplied by the project owner:
+https://gofile.io/d/U8pEL6Py
 
-Use only your own lawful Xbox 360 copy. Extract it locally with the official [XboxDev extract-xiso](https://github.com/XboxDev/extract-xiso) project. Do not download, send, or share the ISO, `default.xex`, RCF files, generated C++, or saves.
+The hosted file and redistribution rights were not verified in this revision.
+Use it only if authorized. This repository does not host the NRO.
+Reference for the owner's tested private NRO:
+Size: 43,805,533 bytes
+SHA-256: D222D73FF07954FC8B411F9D3CC4203573B042E89A5778DD2EC39A583190D6F1
+In PowerShell, check your local file (adjust the path):
+Get-FileHash -Algorithm SHA256 "C:\MindOver-NX\crash.nro"
+If the hash differs, do not assume it is the same tested build.
+Rename your authorized NRO to crash.nro; renaming does not change its contents.
 
-The development verifier checked the compatible disc root for `default.xex` and these 13 RCF files: `default.rcf`, `movie1.rcf`, `movie2.rcf`, `danish.rcf`, `dutch.rcf`, `english.rcf`, `finnish.rcf`, `french.rcf`, `german.rcf`, `italian.rcf`, `norway.rcf`, `spanish.rcf`, and `swedish.rcf`. Keep those files in the `game/` directory expected by the NRO. Other revisions have not been verified.
+3. COMPATIBLE ORIGINAL GAME
+Crash: Mind Over Mutant (Xbox 360)
+Title ID: 565507FA
+Media ID: 62E15E8E
+XEX version/base: 0.0.0.1
+default.xex: 6,004,736 bytes
+default.xex SHA-256: 1D61E3502C945F5742A94F439E1BC4A95CCCA978EE7058D9CAC9224D3CEC8F9D
+Development ISO SHA-256: 11D0B15FE08057D763A0E90857DE0DEB96BA15432F5345AEA53FDE4668500FAD
+USA/Europe was inferred from the ISO filename, not confirmed internally.
+Other regions, revisions and updates are untested. Do not use the PS2, Wii
+or PSP editions. Do not share ISOs, XEXs or game resources.
 
-## SD card layout
+4. EXTRACT YOUR ORIGINAL GAME
+If you already have a complete extracted folder from your own media, skip
+extraction. For a compatible lawful ISO, use an XISO extraction tool that
+supports your Xbox 360 disc format, for example extract-xiso:
+https://github.com/XboxDev/extract-xiso/releases
+Documentation: https://github.com/XboxDev/extract-xiso
 
-For a new installation, the expected layout is:
+On Windows, unpack the tool ZIP, open PowerShell in the folder containing
+extract-xiso.exe, and run (adjust the ISO path):
+.\extract-xiso.exe -x "C:\Games\Crash.iso"
+The -x mode extracts files. Check the output folder and command result.
+If your image format is not recognized, use a compatible Xbox 360 extractor;
+do not modify the ISO or bypass the verifier.
 
-```text
+Create a game folder and copy ALL extracted game partition contents into it,
+keeping original filenames and subdirectories, including shaders/ and script/
+if present. default.xex must be directly inside game, not an extra subfolder.
+The verifier checks the XEX and sizes of these 13 RCFs:
+default.rcf, movie1.rcf, movie2.rcf, danish.rcf, dutch.rcf, english.rcf, finnish.rcf, french.rcf, german.rcf, italian.rcf, norway.rcf, spanish.rcf, swedish.rcf.
+This is a partial check, not an exhaustive list of game assets.
+Do not copy just these files: preserve the entire extracted game structure.
+
+5. VERIFY YOUR COPY (OPTIONAL, RECOMMENDED)
+Download the repository code/documentation using Code > Download ZIP,
+unpack it and open PowerShell in the folder containing scripts/.
+With Python 3 installed, run (adjust the path):
+py -3 .\scripts\verify_game.py --game-dir "C:\Games\game"
+If py is unavailable, use python instead of py -3.
+The script checks the XEX and presence/sizes of the 13 RCFs. It does not
+check every resource or prove that the game boots. On mismatch, check your
+extraction and disc revision. Do not modify hashes or files to force a pass.
+
+6. SD CARD LAYOUT
+For a new installation, create switch/mindover-nx and copy the NRO and game.
+Expected layout (example, not a complete resource listing):
 SD:/switch/mindover-nx/
-├── crash.nro                 (must come from an authorized build/source)
-├── mindover-nx.toml          (optional configuration)
-├── game/
-│   ├── default.xex
-│   └── the required RCF files from your own copy
-├── user/                     (saves/user data)
-└── cache/
-```
+├── crash.nro
+├── mindover-nx.toml
+└── game/
+    ├── default.xex
+    ├── default.rcf
+    ├── movie1.rcf
+    ├── movie2.rcf
+    ├── english.rcf
+    ├── shaders/
+    ├── script/
+    └── ...
+mindover-nx.toml is optional. To use the repository template, copy
+config/mindover-nx.default.toml and rename it to mindover-nx.toml.
+Do not copy source-code folders to the Switch.
+The port creates/uses user/ and cache/ for saves and cache.
+For existing switch/mindover-nx-boot/ installations, keep the original
+game/, user/, cache/ and mindover-nx.toml. Back up saves first.
+Do not duplicate existing data unnecessarily.
 
-Existing installations under `SD:/switch/mindover-nx-boot/` are recognized by the compatibility paths in the project. Keep the existing `game/`, `user/`, `cache/`, and `mindover-nx.toml` where they are. **Do not copy the several-gigabyte game folder a second time.** If testing a separately obtained authorized NRO, place only that NRO in the test folder while retaining the old game/config/save folders. Back up saves before changing software.
+7. COPY WITH DBI (OR AN SD CARD READER)
+a) Open DBI on the Switch and select Run MTP responder.
+b) Connect a USB data cable to your computer.
+c) In Windows File Explorer, open This PC > Switch > 1: SD Card.
+d) Create switch/mindover-nx if needed.
+e) First installation: copy crash.nro AND the COMPLETE game folder there.
+   Optionally copy the TOML as described in step 6.
+   Existing compatible installation: copy only the new NRO after backup.
+f) Check transfer completion and stop DBI MTP.
+Do not use SD install, NAND install or system folders. Alternatively,
+copy the same files with a card reader while the Switch is powered off.
 
-## Transfer with DBI over USB
+8. LAUNCH
+Close other software. Hold R while opening an installed game from HOME
+and keep holding until Homebrew Menu opens in application mode.
+Launch Crash: Mind Over Mutant. Album applet mode provides less memory.
+A HOME forwarder is optional. On the owner's console, the crash.nro filename
+and disabling screenshot/video capture coincided with fixing a forwarder
+failure; the individual cause was not isolated. Use the R method if it fails.
 
-1. On the Switch, open DBI and select **Run MTP responder**.
-2. Connect a USB data cable to the computer.
-3. In Windows File Explorer, open **This PC → Switch → 1: SD Card**.
-4. Copy only the authorized NRO into the intended test folder. Do not use **SD install**, **NAND install**, or system folders for this copy.
-5. Wait for transfer completion, then confirm the filename and size. Stop MTP responder in DBI.
+9. TROUBLESHOOTING AND SUPPORT
+- If the port fails to start, check the complete game folder and default.xex.
+- If memory is insufficient, use application mode instead of Album.
+- The owner observed small stutters in some enemy defeat effects at stock
+  clocks and improved fluidity with overclock. Overclock is optional.
+  Stable 30 FPS or 60 FPS is not guaranteed.
+- After a crash, save logs before relaunching. Look for boot.log, rexglue.log
+  and, when generated, logs/rex/rex_perfil.log, rex_stderr.log and rex_crash.log
+  under the installation; also check the legacy folder.
+- Open an Issue with port version, Switch model, game location, handheld/dock
+  mode, clock speeds and reproduction steps. Remove personal information
+  from logs and do not attach original game files or saves.
+Known issues: KNOWN_ISSUES.md.
+Build and licensing: BUILD.md, LICENSES.md and PUBLICATION-SCOPE.md.
 
-## Launch
-
-Open the NRO from Homebrew Menu. For application mode, hold **R** while starting an installed game and keep holding until Homebrew Menu opens; Album applet mode can have less available memory.
-
-The owner used an optional HOME-menu forwarder. A simple NRO filename such as `crash.nro` and disabling screenshot/video capture were possible troubleshooting changes, not universal requirements. The confirmed standard method remains Homebrew Menu.
-
-## Compatibility evidence
-
-The only verified XEX identity is Title ID `565507FA`, Media ID `62E15E8E`, version `0.0.0.1`, 6,004,736 bytes, SHA-256 `1D61E3502C945F5742A94F439E1BC4A95CCCA978EE7058D9CAC9224D3CEC8F9D`. The region of the owner's ISO was inferred from its filename, not confirmed internally. See [known issues](KNOWN_ISSUES.md). A successful compile or valid NRO container alone does not prove the game boots.
+This is an unofficial community port, not affiliated with Nintendo,
+Activision or the Crash Bandicoot rights holders.

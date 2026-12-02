@@ -12,7 +12,7 @@ This curated source snapshot is not independently reproducible: a matching Mesa/
 
 ## Draft installation text
 
-For a future authorized build, use `COMO_INSTALAR.txt` (Portuguese) or `HOW_TO_INSTALL.txt` (English). No current download is available from this repository.
+For a working NRO from an authorized source, see `COMO_INSTALAR.txt` (Portuguese) or `HOW_TO_INSTALL.txt` (English), which contain manual preparation steps and an unverified external reference supplied by the owner. No executable is hosted in this repository.
 
 ## Credits
 

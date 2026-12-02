@@ -54,13 +54,11 @@ Este repositório GitHub é uma **cópia privada e selecionada para revisão**, 
 
 ## Download e execução
 
-Não há NRO nem download pronto para jogar aqui. O NRO privado contém código gerado a partir de um executável comercial e não está incluído. Não peça nem compartilhe ISO, XEX, RCF, código gerado, saves ou NRO compilado privadamente pelas GitHub Issues.
-
-Uma compilação futura deverá usar uma cópia legal do jogo do próprio usuário e dependências públicas com licenças verificadas. O subconjunto público atualmente documentado ainda não basta para produzir essa compilação.
+Já possui um NRO funcional que tem autorização para usar? Siga o [guia de instalação em português](COMO_INSTALAR.txt) ou [guia em inglês](HOW_TO_INSTALL.txt). A referência externa informada pelo responsável consta nos guias. Nenhum executável ou arquivo original é hospedado neste repositório; o conteúdo externo e os direitos de redistribuição não foram verificados. O código-fonte permanece incompleto e não gera o NRO de forma independente.
 
 ## Requisitos do sistema
 
-Para a versão privada testada, o proprietário relata um Nintendo Switch OLED compatível com homebrew e um PC de desenvolvimento Windows x64 com devkitPro/devkitA64, libnx, CMake, Ninja e Python. São observações, não requisitos mínimos verificados. Um ambiente completo de compilação pública não foi validado.
+Para executar um NRO funcional: Nintendo Switch com suporte a homebrew, Homebrew Menu, espaço no SD para todos os dados originais extraídos e saves/cache, sua própria cópia legítima compatível do Xbox 360 e um computador ou outro meio de transferir arquivos. O hardware testado foi o Switch OLED do autor. Ferramentas de compilação não são necessárias para executar um NRO pronto. Python 3 é opcional para o verificador.
 
 ## Compatibilidade do jogo
 
@@ -80,28 +78,17 @@ A região USA/Europa da ISO foi inferida pelo nome do arquivo e não foi confirm
 
 ## Instalação
 
-**Este repositório não fornece um NRO instalável.** Não substitua uma instalação existente por arquivos deste repositório.
+Consulte o [passo a passo completo em português](COMO_INSTALAR.txt) ou [guia em inglês](HOW_TO_INSTALL.txt).
 
-Se você já possui um NRO equivalente de uma fonte que está autorizado a usar, a nova estrutura reconhecida pelo port é:
+1. Obtenha um NRO funcional de fonte autorizada e compare seu hash com a referência do guia.
+2. Extraia sua própria ISO compatível de Xbox 360 com um extrator XISO adequado. Preserve **todos** os recursos e subpastas originais, não apenas o XEX e os 13 RCFs conferidos pelo verificador.
+3. Opcionalmente rode `py -3 .\\scripts\\verify_game.py --game-dir "C:\\Jogos\\game"` na pasta do repositório.
+4. Copie `crash.nro` e a pasta `game/` completa para `SD:/switch/mindover-nx/`. O TOML opcional está em [config/mindover-nx.default.toml](config/mindover-nx.default.toml); renomeie para `mindover-nx.toml` no SD.
+5. Abra pelo Homebrew Menu em modo aplicativo (segure **R** ao abrir um jogo instalado). O forwarder é opcional.
 
-```text
-SD:/switch/mindover-nx/
-├── crash.nro
-├── mindover-nx.toml        (configuração opcional)
-├── game/
-│   ├── default.xex
-│   └── arquivos .rcf necessários da sua cópia
-├── user/                   (saves/dados do usuário)
-└── cache/
-```
+Instalações existentes em `switch/mindover-nx-boot/` devem preservar seus dados, configurações e saves. Faça backup e não duplique os dados do jogo.
 
-Em uma instalação existente, o código tem um caminho de compatibilidade para `SD:/switch/mindover-nx-boot/`. Mantenha `game/`, `user/`, `cache/` e `mindover-nx.toml` existentes no lugar. **Não copie nem duplique a pasta do jogo** só para experimentar outro NRO: os dados ocupam vários gigabytes e o caminho legado foi mantido de propósito.
-
-O verificador local usado no desenvolvimento conferiu estes 13 nomes RCF na raiz do disco extraído pelo usuário: `default.rcf`, `movie1.rcf`, `movie2.rcf`, `danish.rcf`, `dutch.rcf`, `english.rcf`, `finnish.rcf`, `french.rcf`, `german.rcf`, `italian.rcf`, `norway.rcf`, `spanish.rcf` e `swedish.rcf`. Eles não estão incluídos aqui. Extraia localmente somente sua própria cópia legal; nunca baixe esses arquivos de outra pessoa.
-
-Para copiar por USB, o método padrão do proprietário é DBI → **Run MTP responder** → Explorador de Arquivos do Windows → **Este Computador → Switch → 1: SD Card**. Copie somente o NRO autorizado e seus próprios arquivos para a pasta do projeto. Ao terminar, encerre o MTP no DBI. Não use as funções de instalação SD/NAND do DBI para esta transferência.
-
-Abra pelo Homebrew Menu. Segurar **R** ao abrir um jogo instalado pode entrar em modo aplicativo e liberar mais memória homebrew do que o modo Álbum. Um forwarder opcional para o menu HOME funcionou para o proprietário; usar o nome simples `crash.nro` e desativar captura de tela/vídeo foram possíveis ajustes de solução de problemas, não requisitos universais.
+Uma instalação nova e independente ainda não foi testada fisicamente.
 
 ## Desempenho
 
@@ -116,7 +103,7 @@ O proprietário relata que a entrada por controles do Switch funcionou no gamepl
 - Esta cópia privada de revisão está incompleta e não deve ser tratada como compilação reproduzível.
 - Um SDK Mesa/NVK Horizon correspondente e ferramentas host de shaders não estão empacotados.
 - Vinte e um arquivos com origem não mapeada e dois patches do Mesa com procedência/licença pendentes foram retidos desta cópia.
-- Não há NRO para baixar e nenhuma release pública foi criada.
+- Nenhum NRO é hospedado neste repositório e não existe release no GitHub. A referência externa do guia não foi verificada.
 - Somente uma identidade de XEX foi verificada; outras regiões/atualizações e a campanha completa não foram confirmadas.
 - Não há alegação de 30 FPS estáveis nem de 60 FPS.
 
@@ -124,7 +111,7 @@ Consulte [KNOWN_ISSUES.md](KNOWN_ISSUES.md) e [PUBLICATION-SCOPE.md](PUBLICATION
 
 ## Solução de problemas
 
-1. **Não há NRO no repositório:** é esperado; nenhum executável foi autorizado para distribuição aqui.
+1. **Não há NRO no repositório:** é esperado. Consulte o guia sobre o requisito de um NRO autorizado; as instruções de compilação são incompletas.
 2. **Os saves existentes não aparecem:** mantenha `switch/mindover-nx-boot/user/` e o `mindover-nx.toml` originais; não os mova nem duplique.
 3. **O Álbum oferece pouca memória:** experimente abrir o Homebrew Menu em modo aplicativo segurando **R** ao iniciar um jogo instalado.
 4. **O forwarder não inicia:** a configuração do proprietário funcionou usando o nome simples `crash.nro` e desativando captura de tela/vídeo. Isso não foi confirmado como solução universal.
