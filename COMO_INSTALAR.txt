@@ -1,0 +1,46 @@
+# MindOver-NX — situação de instalação manual
+
+## Importante: nenhum NRO é fornecido
+
+Este repositório privado de revisão não contém executável e atualmente não consegue produzi-lo sozinho. Não instale nem substitua arquivos do console usando este repositório. É necessário um NRO válido de uma fonte que você esteja autorizado a usar antes de seguir os passos abaixo.
+
+## Cópia do jogo e arquivos necessários
+
+Use somente sua própria cópia legal do Xbox 360. Extraia-a localmente com o projeto oficial [XboxDev extract-xiso](https://github.com/XboxDev/extract-xiso). Não baixe, envie ou compartilhe ISO, `default.xex`, arquivos RCF, C++ gerado ou saves.
+
+O verificador usado no desenvolvimento conferiu na raiz do disco extraído `default.xex` e estes 13 arquivos RCF: `default.rcf`, `movie1.rcf`, `movie2.rcf`, `danish.rcf`, `dutch.rcf`, `english.rcf`, `finnish.rcf`, `french.rcf`, `german.rcf`, `italian.rcf`, `norway.rcf`, `spanish.rcf` e `swedish.rcf`. Mantenha-os na pasta `game/` esperada pelo NRO. Outras revisões não foram verificadas.
+
+## Estrutura no cartão SD
+
+Para uma instalação nova, a estrutura esperada é:
+
+```text
+SD:/switch/mindover-nx/
+├── crash.nro                 (deve vir de uma compilação/fonte autorizada)
+├── mindover-nx.toml          (configuração opcional)
+├── game/
+│   ├── default.xex
+│   └── arquivos RCF necessários da sua cópia
+├── user/                     (saves/dados de usuário)
+└── cache/
+```
+
+Instalações existentes em `SD:/switch/mindover-nx-boot/` são reconhecidas pelos caminhos de compatibilidade do projeto. Mantenha `game/`, `user/`, `cache/` e `mindover-nx.toml` existentes onde estão. **Não copie novamente a pasta do jogo, que ocupa vários gigabytes.** Para testar um NRO autorizado obtido separadamente, transfira apenas esse NRO para a pasta de teste e mantenha as pastas antigas de jogo/configuração/saves. Faça backup dos saves antes de trocar software.
+
+## Transferência pelo DBI via USB
+
+1. No Switch, abra o DBI e escolha **Run MTP responder**.
+2. Conecte um cabo USB de dados ao computador.
+3. No Explorador de Arquivos do Windows, abra **Este Computador → Switch → 1: SD Card**.
+4. Copie somente o NRO autorizado para a pasta de teste escolhida. Não use **SD install**, **NAND install** nem pastas do sistema para esta cópia.
+5. Aguarde o fim da transferência e confira o nome e o tamanho. Encerre o MTP responder no DBI.
+
+## Inicialização
+
+Abra o NRO pelo Homebrew Menu. Para modo aplicativo, segure **R** ao iniciar um jogo instalado e mantenha pressionado até o Homebrew Menu aparecer; o modo Álbum pode disponibilizar menos memória.
+
+O proprietário usou um forwarder opcional no menu HOME. Um nome simples para o NRO, como `crash.nro`, e desativar captura de tela/vídeo foram possíveis ajustes de solução de problemas, não exigências universais. O método padrão confirmado continua sendo o Homebrew Menu.
+
+## Evidência de compatibilidade
+
+A única identidade de XEX verificada é Title ID `565507FA`, Media ID `62E15E8E`, versão `0.0.0.1`, tamanho de 6.004.736 bytes e SHA-256 `1D61E3502C945F5742A94F439E1BC4A95CCCA978EE7058D9CAC9224D3CEC8F9D`. A região da ISO do proprietário foi inferida pelo nome, não confirmada internamente. Consulte [problemas conhecidos](KNOWN_ISSUES.md). Compilar com sucesso ou obter um contêiner NRO válido, por si só, não prova que o jogo inicia.

@@ -1,0 +1,12 @@
+MindOver-NX is a mixed-license project. No single blanket license is asserted for
+the entire repository. See LICENSES.md, THIRD_PARTY_NOTICES.md, and the license
+files included next to third-party or adapted source.
+
+Files without a copyright or license notice do not automatically become
+open-source. The project owner must select and publish a license for original
+files that they own before inviting reuse of those files.
+
+The project includes GPL-3.0-or-later-derived source. Any distribution of a
+combined executable must comply with the applicable GPL terms and preserve all
+third-party notices. This repository does not include the commercial game's
+executable, assets, saves, or generated recompilation output.

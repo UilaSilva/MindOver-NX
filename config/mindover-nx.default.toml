@@ -1,0 +1,30 @@
+# MindOver-NX v1.0.0 — Configuracao padrao do port para Nintendo Switch
+# Edite ou remova este arquivo para restaurar os valores recomendados.
+# O arquivo existente no cartao SD nunca e sobrescrito automaticamente.
+
+# Perfil compilado neste NRO ("native" para renderer Vulkan PDDI, "emulated" para comparacao)
+mindover_renderer = "native"
+
+# Resolucao interna enviada ao jogo (a janela de apresentacao permanece em 1280x720)
+video_mode_width = 854
+video_mode_height = 480
+
+# Qualidade nativa: 0 = 720p + MSAA 2x (recomendado), 1 = 480p sem AA, 2 = 360p sem AA
+mindover_v31_render_profile = 0
+
+# Otimizacoes Vulkan/NVK Horizon (preservam qualidade visual e sincronizacao)
+present_esperar_adquisicion_en_cpu = false
+present_refresco_sellado_perezoso = true
+native_resolve_batch = true
+v28_xenos_dead_draws = true
+v28_native_prune = true
+v28_xenos_clear_reuse = true
+v28_overlap_plan = true
+v28_nvk_min_retire = false
+
+# Metricas de fila e nivel de log ("info" evita I/O sincrono por frame no SD)
+mindover_v26_queue_metrics = true
+mindover_log_level = "info"
+
+# Pula apenas os 4 filmes iniciais de abertura; cutscenes da historia permanecem intactas
+mindover_skip_boot_movies = true

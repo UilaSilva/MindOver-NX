@@ -1,0 +1,94 @@
+name: Bug report
+description: Report a reproducible MindOver-NX issue without sharing proprietary game files.
+title: "[Bug] "
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not attach an ISO, XEX, RCF, audio/video, generated NRO, generated code, save data, keys, or credentials. Remove personal paths/usernames from logs.
+  - type: input
+    id: version
+    attributes:
+      label: MindOver-NX version
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: switch_model
+    attributes:
+      label: Switch model
+      options:
+        - OLED
+        - Original Switch
+        - Switch V2
+        - Switch Lite
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Display mode
+      options:
+        - Handheld
+        - Docked
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: clocks
+    attributes:
+      label: Clocks and overclock
+      description: "Report the values shown by your own setup. Do not overclock just to file a report."
+      placeholder: "Stock / overclocked; CPU, GPU and RAM if known"
+  - type: input
+    id: game_revision
+    attributes:
+      label: Game copy identity
+      description: "Report Title ID, Media ID, region printed on your own media, and default.xex SHA-256 if available. Never attach the files."
+      placeholder: "Title ID / Media ID / region / XEX hash"
+  - type: input
+    id: scene
+    attributes:
+      label: Region, level, menu, or scene
+    validations:
+      required: true
+  - type: dropdown
+    id: issue_type
+    attributes:
+      label: Issue type
+      options:
+        - Crash or freeze
+        - Graphics or rendering
+        - Performance
+        - Audio
+        - Controls
+        - Save or loading
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Include visible symptoms and whether the issue repeats.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. ...\n2. ...\n3. ..."
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots (if relevant)
+      description: "You may attach a screenshot after creating the issue. Do not include proprietary game files or private information in the image."
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log excerpts
+      description: "Logs may be in switch/mindover-nx/: boot.log, rexglue.log, rex_perfil.log, rex_stderr.log, rex_crash.log. Share only sanitized text excerpts. Do not upload full logs if they contain personal paths or private data."
