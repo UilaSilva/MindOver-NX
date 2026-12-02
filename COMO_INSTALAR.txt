@@ -1,8 +1,12 @@
 # MindOver-NX — situação de instalação manual
 
-## Importante: nenhum NRO é fornecido
+## NRO v1.0.0 — link externo
 
-Este repositório privado de revisão não contém executável e atualmente não consegue produzi-lo sozinho. Não instale nem substitua arquivos do console usando este repositório. É necessário um NRO válido de uma fonte que você esteja autorizado a usar antes de seguir os passos abaixo.
+O responsável pelo projeto informou o seguinte endereço externo para o NRO:
+
+https://gofile.io/d/U8pEL6Py
+
+O repositório não contém o executável e atualmente não consegue produzi-lo sozinho. O conteúdo do endereço externo e os direitos de redistribuição do executável não foram verificados nesta atualização. Utilize o arquivo somente se estiver autorizado a obtê-lo e utilizá-lo. O NRO não substitui os arquivos originais do jogo, que devem vir de sua própria cópia legítima.
 
 ## Cópia do jogo e arquivos necessários
 
